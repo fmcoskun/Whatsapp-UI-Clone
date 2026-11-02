@@ -31,7 +31,6 @@
 .
 ├── index.html   # Markup: header, tabs, chat list, chat view, input bar
 ├── style.css    # All layout and visual styling
-├── script.js    # Currently empty; reserved for future interactivity
 ├── pattern.png  # Chat background pattern
 ├── user.jpg     # Profile picture
 └── img1.jpg – img9.jpg  # Avatar images used in the chat list
@@ -52,7 +51,8 @@ Then open `index.html` in any modern browser. An internet connection is needed o
 
 - This is a **static UI mockup**. It does not send or receive messages.
 - It is designed to look like the mobile app, so a narrow browser window or the responsive mode of your dev tools gives the most accurate view.
-- To add behavior, write it in `script.js` and link that file from `index.html`.
+- The only script is a small inline block at the bottom of `index.html` that toggles the chat view.
+- Pushes to `main` deploy the site to GitHub Pages via `.github/workflows/pages.yml`.
 
 ## Contributing
 
