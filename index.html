@@ -4,467 +4,199 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>WhatsApp UI Clone</title>
-  <meta name="description" content="A WhatsApp-style chat interface built with plain HTML, CSS and a little JavaScript.">
-  <meta name="theme-color" content="#008069">
+  <meta name="description" content="A WhatsApp-style chat interface built with plain HTML, CSS and JavaScript.">
+  <meta name="theme-color" content="#ffffff">
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cpath fill='%23008069' d='M16 2a14 14 0 0 0-12 21L2 30l7-2A14 14 0 1 0 16 2z'/%3E%3C/svg%3E">
-  <link href="style.css" rel="stylesheet" type="text/css" />
+  <link rel="stylesheet" href="style.css">
+  <script src="script.js" defer></script>
+  <script type="module" src="https://unpkg.com/ionicons@5.5.2/dist/ionicons/ionicons.esm.js"></script>
 </head>
 <body>
-  <div class="container">
-    <header>
-      <a href="#" class="logo">WhatsApp</a>
-      <div class="action">
-        <a href="#" aria-label="Camera"><ion-icon name="camera-outline"></ion-icon></a>
-        <a href="#" aria-label="Search"><ion-icon name="search-outline"></ion-icon></a>
-        <a href="#" aria-label="Menu"><ion-icon name="ellipsis-vertical"></ion-icon></a>
-      </div>
-    </header>
-    <div class="tabs">
-      <input id="chats" type="radio" name="group" checked>
-      <input id="status" type="radio" name="group">
-      <input id="calls" type="radio" name="group">
-      
-    <div class="buttons">
-      <label for="chats">Chats</label>
-      <label for="status">Status</label>
-      <label for="calls">Calls</label>
-      <div class="underline"></div>
-    </div>
+  <div class="app">
+    <nav class="nav" aria-label="Main">
+      <button type="button" class="nav-item" data-tab="chats" aria-controls="chats">
+        <span class="nav-icon"><ion-icon name="chatbox-ellipses-outline"></ion-icon><b class="badge" hidden></b></span>
+        <span>Chats</span>
+      </button>
+      <button type="button" class="nav-item" data-tab="updates" aria-controls="updates">
+        <span class="nav-icon"><ion-icon name="aperture-outline"></ion-icon></span>
+        <span>Updates</span>
+      </button>
+      <button type="button" class="nav-item" data-tab="communities" aria-controls="communities">
+        <span class="nav-icon"><ion-icon name="people-outline"></ion-icon></span>
+        <span>Communities</span>
+      </button>
+      <button type="button" class="nav-item" data-tab="calls" aria-controls="calls">
+        <span class="nav-icon"><ion-icon name="call-outline"></ion-icon></span>
+        <span>Calls</span>
+      </button>
+    </nav>
 
-      <div class="quickBtn">
-        <div class="btn message"><ion-icon name="chatbubble"></ion-icon></div>
-        <div class="btn camera">
-          <div class="pencil"><ion-icon name="pencil-sharp"></ion-icon></div>
-          <ion-icon name="camera"></ion-icon>
+    <main class="sidebar">
+      <header class="top">
+        <h1>WhatsApp</h1>
+        <ion-icon class="top-camera" name="camera-outline"></ion-icon>
+        <div class="menu">
+          <button type="button" class="icon-btn menu-toggle" aria-label="Menu" aria-expanded="false" aria-controls="theme-menu"><ion-icon name="ellipsis-vertical"></ion-icon></button>
+          <fieldset class="menu-list" id="theme-menu" hidden>
+            <legend>Theme</legend>
+            <label><input type="radio" name="theme" value="system"> System default</label>
+            <label><input type="radio" name="theme" value="light"> Light</label>
+            <label><input type="radio" name="theme" value="dark"> Dark</label>
+          </fieldset>
         </div>
-        <div class="btn call"><ion-icon name="call"></ion-icon></div>
-      </div>
-      
-    <div class="content">
-      <div class="box chats">
-        <div class="data">
-        <div class="chatlist">
-          <div class="block unread" role="button" tabindex="0">
-            <div class="imgbx" data-initials="AS">
-              <img src="img1.jpg" alt="Alex Smith">
-            </div>
-            <div class="details">
-              <div class="listHead">
-                <h4>Alex Smith</h4>
-                <p class="time">10:56</p>
-              </div>
-              <div class="message_p">
-                <p>How to make whatsapp clone using HTML &amp; CSS</p>
-                <b>1</b>
-              </div>
-            </div>
-          </div>
-          <div class="block" role="button" tabindex="0">
-              <div class="imgbx" data-initials="JS">
-                <img src="img2.jpg" alt="Jim Street">
-              </div>
-              <div class="details">
-                <div class="listHead">
-                  <h4>Jim Street</h4>
-                  <p class="time">05:26</p>
-                </div>
-                <div class="message_p">
-                  <p>Hello</p>
-                </div>
-              </div>
-            </div>
-            <div class="block unread" role="button" tabindex="0">
-              <div class="imgbx" data-initials="GH">
-                <img src="img3.jpg" alt="Georgia Hagi">
-              </div>
-              <div class="details">
-                <div class="listHead">
-                  <h4>Georgia Hagi</h4>
-                  <p class="time">Yesterday</p>
-                </div>
-                <div class="message_p">
-                  <p>Send for processing</p>
-                  <b>5</b>
-                </div>
-              </div>
-            </div>
-            <div class="block" role="button" tabindex="0">
-              <div class="imgbx" data-initials="EM">
-                <img src="img4.jpg" alt="Elon Musk">
-              </div>
-              <div class="details">
-                <div class="listHead">
-                  <h4>Elon Musk</h4>
-                  <p class="time">Yesterday</p>
-                </div>
-                <div class="message_p">
-                  <p>Bye</p>
-                </div>
-              </div>
-            </div>
-            <div class="block" role="button" tabindex="0">
-              <div class="imgbx" data-initials="MZ">
-                <img src="img5.jpg" alt="Mark Zuckerberg">
-              </div>
-              <div class="details">
-                <div class="listHead">
-                  <h4>Mark Zuckerberg</h4>
-                  <p class="time">05/11/2022</p>
-                </div>
-                <div class="message_p">
-                  <p>please wait...</p>
-                </div>
-              </div>
-            </div>
-            <div class="block" role="button" tabindex="0">
-              <div class="imgbx" data-initials="JB">
-                <img src="img6.jpg" alt="Jeff Bezos">
-              </div>
-              <div class="details">
-                <div class="listHead">
-                  <h4>Jeff Bezos</h4>
-                  <p class="time">03/11/2022</p>
-                </div>
-                <div class="message_p">
-                  <p>Hi. I found you on justdial</p>
-                </div>
-              </div>
-            </div>
-            <div class="block" role="button" tabindex="0">
-              <div class="imgbx" data-initials="M">
-                <img src="img7.jpg" alt="Maximus">
-              </div>
-              <div class="details">
-                <div class="listHead">
-                  <h4>Maximus</h4>
-                  <p class="time">25/10/2022</p>
-                </div>
-                <div class="message_p">
-                  <p>oh okay, hope get better soon</p>
-                </div>
-              </div>
-            </div>
-            <div class="block" role="button" tabindex="0">
-              <div class="imgbx" data-initials="II">
-                <img src="img8.jpg" alt="Ivan Ivanov">
-              </div>
-              <div class="details">
-                <div class="listHead">
-                  <h4>Ivan Ivanov</h4>
-                  <p class="time">24/10/2022</p>
-                </div>
-                <div class="message_p">
-                  <p>congrats</p>
-                </div>
-              </div>
-            </div>
-            <div class="block" role="button" tabindex="0">
-              <div class="imgbx" data-initials="JM">
-                <img src="img9.jpg" alt="José Mourinho">
-              </div>
-              <div class="details">
-                <div class="listHead">
-                  <h4>José Mourinho</h4>
-                  <p class="time">13/10/2022</p>
-                </div>
-                <div class="message_p">
-                  <p>Happy Birthday</p>
-                </div>
-              </div>
-            </div>
+      </header>
+
+      <section class="tab" id="chats">
+        <div class="search">
+          <ion-icon name="search-outline"></ion-icon>
+          <input type="search" placeholder="Search" aria-label="Search chats by name">
         </div>
-      </div>
-      </div>
-      <div class="box status">
-          <div class="data">
-            <div class="chatlist">
-              <div class="block">
-                <div class="imgbx">
-                  <img src="user.jpg" alt="My profile picture">
-                </div>
-                <div class="plus">+</div>
-                <div class="details">
-            <div class="listHead">
-              <h4>My Status</h4>
-            </div>
-            <div class="message_p">
-              <p>Tap to add status update</p>
-            </div>
-          </div>
+        <div class="filters" role="group" aria-label="Filter chats">
+          <button type="button" data-filter="all" aria-pressed="true">All</button>
+          <button type="button" data-filter="unread" aria-pressed="false">Unread</button>
+          <button type="button" data-filter="groups" aria-pressed="false">Groups</button>
         </div>
-              <label>Recent Updates</label>
-              <div class="block unseen">
-              <div class="imgbx" data-initials="EM">
-                <img src="img4.jpg" alt="Elon Musk">
-              </div>
-              <div class="details">
-                <div class="listHead">
-                  <h4>Elon Musk</h4>
-                </div>
-                <div class="message_p">
-                  <p>Just Now</p>
-                </div>
-              </div>
-            </div>
-            <div class="block unseen">
-              <div class="imgbx" data-initials="MZ">
-                <img src="img5.jpg" alt="Mark Zuckerberg">
-              </div>
-              <div class="details">
-                <div class="listHead">
-                  <h4>Mark Zuckerberg</h4>
-                </div>
-                <div class="message_p">
-                  <p>45 minutes ago</p>
-                </div>
-              </div>
-            </div>
-              <label>Viewed Updates</label>
-              <div class="block seen">
-              <div class="imgbx" data-initials="JB">
-                <img src="img6.jpg" alt="Jeff Bezos">
-              </div>
-              <div class="details">
-                <div class="listHead">
-                  <h4>Jeff Bezos</h4>
-                </div>
-                <div class="message_p">
-                  <p>Yesterday, 21:16</p>
-                </div>
-              </div>
-            </div>
-              <div class="block seen">
-              <div class="imgbx" data-initials="M">
-                <img src="img7.jpg" alt="Maximus">
-              </div>
-              <div class="details">
-                <div class="listHead">
-                  <h4>Maximus</h4>
-                </div>
-                <div class="message_p">
-                  <p>Yesterday, 05:45</p>
-                </div>
-              </div>
-            </div>
-            </div>
-          </div>
-        
+        <ul class="list chat-list"></ul>
+        <p class="empty" role="status"></p>
+      </section>
+
+      <section class="tab" id="updates" hidden>
+        <ul class="list">
+          <li class="row">
+            <span class="avatar add"><img src="user.jpg" alt=""></span>
+            <span class="details">
+              <span class="name">My status</span>
+              <span class="sub">Tap to add status update</span>
+            </span>
+          </li>
+        </ul>
+        <h2>Recent updates</h2>
+        <ul class="list">
+          <li class="row">
+            <span class="avatar unseen" data-initials="EM"><img src="img4.jpg" alt=""></span>
+            <span class="details">
+              <span class="name">Elon Musk</span>
+              <span class="sub">Just now</span>
+            </span>
+          </li>
+          <li class="row">
+            <span class="avatar unseen" data-initials="MZ"><img src="img5.jpg" alt=""></span>
+            <span class="details">
+              <span class="name">Mark Zuckerberg</span>
+              <span class="sub">45 minutes ago</span>
+            </span>
+          </li>
+        </ul>
+        <h2>Viewed updates</h2>
+        <ul class="list">
+          <li class="row">
+            <span class="avatar seen" data-initials="JB"><img src="img6.jpg" alt=""></span>
+            <span class="details">
+              <span class="name">Jeff Bezos</span>
+              <span class="sub">Yesterday, 21:16</span>
+            </span>
+          </li>
+          <li class="row">
+            <span class="avatar seen" data-initials="M"><img src="img7.jpg" alt=""></span>
+            <span class="details">
+              <span class="name">Maximus</span>
+              <span class="sub">Yesterday, 05:45</span>
+            </span>
+          </li>
+        </ul>
+      </section>
+
+      <section class="tab" id="communities" hidden>
+        <ul class="list">
+          <li class="row">
+            <span class="avatar square"><ion-icon name="people"></ion-icon></span>
+            <span class="details">
+              <span class="name">New community</span>
+              <span class="sub">Bring your groups together</span>
+            </span>
+          </li>
+        </ul>
+        <h2>Design Club</h2>
+        <ul class="list">
+          <li class="row">
+            <span class="avatar square accent"><ion-icon name="megaphone"></ion-icon></span>
+            <span class="details">
+              <span class="name">Announcements</span>
+              <span class="sub">Welcome to the community!</span>
+            </span>
+          </li>
+          <li class="row">
+            <span class="avatar group-a"><ion-icon name="people"></ion-icon></span>
+            <span class="details">
+              <span class="name">Design Team</span>
+              <span class="sub">Sara: The new icons are ready</span>
+            </span>
+          </li>
+        </ul>
+      </section>
+
+      <section class="tab" id="calls" hidden>
+        <ul class="list">
+          <li class="row">
+            <span class="avatar accent"><ion-icon name="link"></ion-icon></span>
+            <span class="details">
+              <span class="name">Create call link</span>
+              <span class="sub">Share a link for your WhatsApp call</span>
+            </span>
+          </li>
+        </ul>
+        <h2>Recent</h2>
+        <ul class="list">
+          <li class="row">
+            <span class="avatar " data-initials="M"><img src="img7.jpg" alt=""></span>
+            <span class="details">
+              <span class="name">Maximus</span>
+              <span class="sub"><ion-icon class="incoming" name="arrow-down-outline" role="img" aria-label="Incoming"></ion-icon>28/11/2022, 05:45</span>
+            </span>
+            <ion-icon class="row-action" name="call-outline"></ion-icon>
+          </li>
+          <li class="row">
+            <span class="avatar " data-initials="JB"><img src="img6.jpg" alt=""></span>
+            <span class="details">
+              <span class="name">Jeff Bezos</span>
+              <span class="sub"><ion-icon class="outgoing" name="arrow-up-outline" role="img" aria-label="Outgoing"></ion-icon>25/11/2022, 21:16</span>
+            </span>
+            <ion-icon class="row-action" name="call-outline"></ion-icon>
+          </li>
+        </ul>
+      </section>
+
+      <span class="fab"><ion-icon name="add"></ion-icon></span>
+    </main>
+
+    <section class="chat" aria-label="Conversation">
+      <div class="placeholder">
+        <ion-icon name="chatbubbles-outline"></ion-icon>
+        <p>Select a chat to start messaging</p>
       </div>
-      <div class="box calls">
-        <div class="data">
-          <div class="chatlist">
-          <div class="block">
-            <div class="imgbx green">
-              <ion-icon name="link-outline"></ion-icon>
-            </div>
-            <div class="details">
-              <div class="listHead">
-                <h4>Create call link</h4>
-              </div>
-              <div class="message_p">
-                <p>Share a link for your WhatsApp call</p>
-              </div>
-            </div>
-          </div>
-            <label>Recent</label>
-            <div class="block">
-              <div class="imgbx" data-initials="M">
-                <img src="img7.jpg" alt="Maximus">
-              </div>
-              <div class="details">
-                <div class="listHead">
-                  <h4>Maximus</h4>
-                </div>
-                <div class="message_p incoming">
-                  <p><ion-icon name="arrow-down"></ion-icon>28/11/2022, 05:45</p>
-                </div>
-              </div>
-              <ion-icon name="call" class="call"></ion-icon>
-            </div>
-            <div class="block">
-              <div class="imgbx" data-initials="JB">
-                <img src="img6.jpg" alt="Jeff Bezos">
-              </div>
-              <div class="details">
-                <div class="listHead">
-                  <h4>Jeff Bezos</h4>
-                </div>
-                <div class="message_p outgoing">
-                  <p><ion-icon name="arrow-up"></ion-icon>25/11/2022, 21:16</p>
-                </div>
-              </div>
-              <ion-icon name="call" class="call"></ion-icon>
-            </div>
-          </div>
+      <header class="chat-header">
+        <button type="button" class="icon-btn back" aria-label="Back to chats"><ion-icon name="arrow-back"></ion-icon></button>
+        <span class="chat-avatar"></span>
+        <div class="details">
+          <h2 class="name"></h2>
+          <span class="sub"></span>
         </div>
-      </div>
-    </div>    
-  </div> 
-    <div class="chatBox">
-      <div class="chat_header">
-        <div class="imgcontent">
-          <button type="button" class="back" aria-label="Back to chats"><ion-icon name="arrow-back-sharp"></ion-icon></button>
-          <div class="imgBx" data-initials="AS">
-            <img src="img1.jpg" alt="Alex Smith">
-          </div>
-          <h3><span class="name">Alex Smith</span><br><span class="presence">Online</span></h3>
-        </div>
-        <div class="actionBtns">
-          <ion-icon name="videocam"></ion-icon>
-          <ion-icon name="call"></ion-icon>
-          <ion-icon name="ellipsis-vertical"></ion-icon>
-        </div>
-      </div>
-      <div class="messageBox" role="log" aria-label="Messages"></div>
-      <form class="messageInput" autocomplete="off">
-        <div class="input">
+        <ion-icon name="videocam-outline"></ion-icon>
+        <ion-icon name="call-outline"></ion-icon>
+        <ion-icon name="ellipsis-vertical"></ion-icon>
+      </header>
+      <div class="messages" role="log" aria-label="Messages" tabindex="0"></div>
+      <form class="composer" autocomplete="off">
+        <div class="field">
           <ion-icon name="happy-outline"></ion-icon>
           <input type="text" placeholder="Message" aria-label="Message">
-          <ion-icon name="attach-outline" class="deg45"></ion-icon>
-          <ion-icon name="camera"></ion-icon>
+          <ion-icon name="attach-outline"></ion-icon>
+          <ion-icon name="camera-outline"></ion-icon>
         </div>
-        <button type="submit" class="mic" aria-label="Voice message"><ion-icon name="mic"></ion-icon></button>
+        <button type="submit" class="send" aria-label="Voice message"><ion-icon name="mic"></ion-icon></button>
       </form>
-    </div>
+    </section>
   </div>
-
-  <script>
-    // Demo conversations, keyed by contact name. "out" marks messages sent by you.
-    // The last message of each chat matches its preview in the chat list.
-    const conversations = {
-      'Alex Smith': [
-        { text: 'How to make whatsapp clone using HTML & CSS', time: '10:56' }
-      ],
-      'Jim Street': [
-        { text: 'Hi Jim, are you there?', time: '05:24', out: true },
-        { text: 'Hello', time: '05:26' }
-      ],
-      'Georgia Hagi': [
-        { text: 'Is the order ready?', time: '16:02', out: true },
-        { text: 'Yes, it is', time: '16:10' },
-        { text: 'I checked the list', time: '16:10' },
-        { text: 'Everything is there', time: '16:11' },
-        { text: 'I will share the file', time: '16:12' },
-        { text: 'Send for processing', time: '16:12' }
-      ],
-      'Elon Musk': [
-        { text: 'Talk to you later', time: '14:30', out: true },
-        { text: 'Bye', time: '14:31' }
-      ],
-      'Mark Zuckerberg': [
-        { text: 'Is the page loading?', time: '11:15', out: true },
-        { text: 'please wait...', time: '11:16' }
-      ],
-      'Jeff Bezos': [
-        { text: 'Hi. I found you on justdial', time: '09:40' }
-      ],
-      'Maximus': [
-        { text: 'I caught a cold, staying home today', time: '08:20', out: true },
-        { text: 'oh okay, hope get better soon', time: '08:25' }
-      ],
-      'Ivan Ivanov': [
-        { text: 'I passed the exam!', time: '18:03', out: true },
-        { text: 'congrats', time: '18:07' }
-      ],
-      'José Mourinho': [
-        { text: 'Happy Birthday', time: '00:01' }
-      ]
-    };
-
-    const chatBox = document.querySelector('.chatBox');
-    const messageBox = chatBox.querySelector('.messageBox');
-    const form = chatBox.querySelector('.messageInput');
-    const input = form.querySelector('input');
-    const sendButton = form.querySelector('.mic');
-    const chatList = document.querySelector('.box.chats .chatlist');
-    let activeBlock = null;
-
-    const nameOf = block => block.querySelector('h4').textContent;
-
-    function addBubble({ text, time, out }) {
-      const bubble = document.createElement('div');
-      bubble.className = out ? 'message out' : 'message';
-      bubble.textContent = text;
-      const stamp = document.createElement('span');
-      stamp.className = 'time';
-      stamp.textContent = time;
-      bubble.append(stamp);
-      messageBox.append(bubble);
-      messageBox.scrollTop = messageBox.scrollHeight;
-    }
-
-    // Show a send icon while there is text, a microphone otherwise.
-    function updateSendButton() {
-      const hasText = input.value.trim() !== '';
-      sendButton.querySelector('ion-icon').setAttribute('name', hasText ? 'send' : 'mic');
-      sendButton.setAttribute('aria-label', hasText ? 'Send' : 'Voice message');
-    }
-
-    function openChat(block) {
-      activeBlock = block;
-      const name = nameOf(block);
-      const avatar = chatBox.querySelector('.imgBx');
-      avatar.dataset.initials = block.querySelector('.imgbx').dataset.initials;
-      avatar.querySelector('img').src = block.querySelector('img').src;
-      avatar.querySelector('img').alt = name;
-      chatBox.querySelector('.name').textContent = name;
-
-      block.classList.remove('unread');
-      block.querySelector('.message_p b')?.remove();
-
-      input.value = '';
-      updateSendButton();
-      chatBox.classList.remove('hide');
-      messageBox.replaceChildren();
-      conversations[name].forEach(addBubble);
-    }
-
-    chatList.addEventListener('click', event => {
-      const block = event.target.closest('.block');
-      if (block) openChat(block);
-    });
-
-    chatList.addEventListener('keydown', event => {
-      const block = event.target.closest('.block');
-      if (block && (event.key === 'Enter' || event.key === ' ')) {
-        event.preventDefault();
-        openChat(block);
-        chatBox.querySelector('.back').focus();
-      }
-    });
-
-    chatBox.querySelector('.back').addEventListener('click', () => {
-      chatBox.classList.add('hide');
-      activeBlock.focus({ focusVisible: false });
-    });
-
-    input.addEventListener('input', updateSendButton);
-
-    form.addEventListener('submit', event => {
-      event.preventDefault();
-      const text = input.value.trim();
-      if (!text) return;
-
-      const now = new Date();
-      const time = [now.getHours(), now.getMinutes()].map(n => String(n).padStart(2, '0')).join(':');
-      const message = { text, time, out: true };
-      conversations[nameOf(activeBlock)].push(message);
-      addBubble(message);
-
-      // Reflect the new message in the chat list and move the chat to the top.
-      activeBlock.querySelector('.message_p p').textContent = text;
-      activeBlock.querySelector('.time').textContent = time;
-      chatList.prepend(activeBlock);
-
-      input.value = '';
-      updateSendButton();
-    });
-
-    openChat(chatList.querySelector('.block'));
-  </script>
-
-  <script type="module" src="https://unpkg.com/ionicons@5.5.2/dist/ionicons/ionicons.esm.js"></script>
-  <script nomodule src="https://unpkg.com/ionicons@5.5.2/dist/ionicons/ionicons.js"></script>
 </body>
-
 </html>

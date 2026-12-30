@@ -26,7 +26,7 @@ jobs:
       - name: Collect site files
         run: |
           mkdir -p _site
-          cp index.html style.css pattern.png user.jpg img*.jpg _site/
+          cp index.html style.css script.js pattern.png user.jpg img*.jpg _site/
 
       - uses: actions/upload-pages-artifact@v3
         with:

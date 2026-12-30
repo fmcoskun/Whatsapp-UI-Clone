@@ -1,7 +1,7 @@
 <h1 align="center">WhatsApp UI Clone</h1>
 
 <p align="center">
-  A WhatsApp-style chat interface clone built with plain HTML, CSS and a little JavaScript.
+  A WhatsApp-style chat interface clone built with plain HTML, CSS and JavaScript, for phones and wide screens.
 </p>
 
 <p align="center">
@@ -15,30 +15,33 @@
 </p>
 
 <p align="center">
-  <img src="https://user-images.githubusercontent.com/107512348/210103485-d0b3a445-ac4e-4bfe-b166-6a4a02d58201.jpg" alt="WhatsApp UI Clone screenshot" width="320">
+  <img src="docs/desktop.png" alt="Desktop layout with navigation, chat list and conversation side by side" width="800">
+</p>
+
+<p align="center">
+  <img src="docs/phone-light.png" alt="Chat list on a phone, light theme" width="260">
+  <img src="docs/phone-dark.png" alt="Group conversation on a phone, dark theme" width="260">
 </p>
 
 ## Features
 
-- Top app bar with the WhatsApp logo and camera, search and menu icons
-- Tabs for **Chats**, **Status** and **Calls**, switched with a pure CSS radio-input technique
-- Floating quick-action buttons for new message, camera and call
-- Chat list with avatars, names, previews, timestamps and unread/seen indicators
-- Status list with ring-style avatars
-- Every chat opens with its own conversation, with incoming and outgoing message bubbles
+- Two layouts: list and conversation side by side on wide screens, one full-screen view at a time on phones
+- Navigation for **Chats**, **Updates**, **Communities** and **Calls**, at the bottom on phones and on the left on wide screens
+- Light and dark themes that follow the device setting, or your choice from the menu
+- Search chats by name, and filter by **All**, **Unread** or **Groups**
+- One-to-one and group conversations with date separators and read ticks
 - Type and send messages: the chat list preview updates and the chat moves to the top
 - Unread badges clear when a chat is opened
-- Full-screen layout on phones, phone-sized frame on larger screens
-- Message input bar with emoji, attachment and voice-note controls
 - Icons from [Ionicons](https://ionic.io/ionicons) (loaded from unpkg)
-- Typography from [Open Sans](https://fonts.google.com/specimen/Open+Sans) (loaded from Google Fonts)
 
 ## Project Structure
 
 ```
 .
-├── index.html   # Markup and the inline chat script
-├── style.css    # All layout and visual styling
+├── index.html   # Page structure
+├── style.css    # Layout and light/dark themes
+├── script.js    # Demo chats, search, filters, theme and messaging
+├── docs/        # README screenshots
 ├── pattern.png  # Chat background pattern
 ├── user.jpg     # Profile picture
 └── img1.jpg – img9.jpg  # Avatar images used in the chat list
@@ -53,13 +56,12 @@ git clone https://github.com/fmcoskun/Whatsapp-UI-Clone.git
 cd Whatsapp-UI-Clone
 ```
 
-Then open `index.html` in any modern browser. An internet connection is needed on first load, because Ionicons and Open Sans are fetched from external CDNs.
+Then open `index.html` in any modern browser. An internet connection is needed on first load, because Ionicons is fetched from an external CDN.
 
 ## Notes
 
 - This is a **front-end demo**. Messages stay in the page, nothing is sent to a server, and a refresh resets the chats.
-- The camera, search, menu, call, emoji and attachment icons are visual only.
-- The only script is a small inline block at the bottom of `index.html` that opens chats and sends messages.
+- The camera, call, emoji, attachment and floating buttons are visual only, and so are the Updates, Communities and Calls entries.
 - Pushes to `main` deploy the site to GitHub Pages via `.github/workflows/pages.yml`.
 
 ## Contributing
