@@ -1,9 +1,12 @@
 <!DOCTYPE html>
-<html>
+<html lang="en">
 <head>
   <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width">
-  <title>Whatsapp UI Clone</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>WhatsApp UI Clone</title>
+  <meta name="description" content="A WhatsApp-style chat interface built with plain HTML, CSS and a little JavaScript.">
+  <meta name="theme-color" content="#008069">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cpath fill='%23008069' d='M16 2a14 14 0 0 0-12 21L2 30l7-2A14 14 0 1 0 16 2z'/%3E%3C/svg%3E">
   <link href="style.css" rel="stylesheet" type="text/css" />
 </head>
 <body>
@@ -11,9 +14,9 @@
     <header>
       <a href="#" class="logo">WhatsApp</a>
       <div class="action">
-        <a href="#"><ion-icon name="camera-outline"></ion-icon></a>
-        <a href="#"><ion-icon name="search-outline"></ion-icon></a>
-        <a href="#"><ion-icon name="ellipsis-vertical"></ion-icon></a>
+        <a href="#" aria-label="Camera"><ion-icon name="camera-outline"></ion-icon></a>
+        <a href="#" aria-label="Search"><ion-icon name="search-outline"></ion-icon></a>
+        <a href="#" aria-label="Menu"><ion-icon name="ellipsis-vertical"></ion-icon></a>
       </div>
     </header>
     <div class="tabs">
@@ -41,9 +44,9 @@
       <div class="box chats">
         <div class="data">
         <div class="chatlist">
-          <div class="block unread open">
-            <div class="imgbx">
-              <img src="img1.jpg">
+          <div class="block unread" role="button" tabindex="0">
+            <div class="imgbx" data-initials="AS">
+              <img src="img1.jpg" alt="Alex Smith">
             </div>
             <div class="details">
               <div class="listHead">
@@ -51,14 +54,14 @@
                 <p class="time">10:56</p>
               </div>
               <div class="message_p">
-                <p>How to make whatsapp clone using HTML & CSS</p>
+                <p>How to make whatsapp clone using HTML &amp; CSS</p>
                 <b>1</b>
               </div>
             </div>
           </div>
-          <div class="block">
-              <div class="imgbx">
-                <img src="img2.jpg">
+          <div class="block" role="button" tabindex="0">
+              <div class="imgbx" data-initials="JS">
+                <img src="img2.jpg" alt="Jim Street">
               </div>
               <div class="details">
                 <div class="listHead">
@@ -70,9 +73,9 @@
                 </div>
               </div>
             </div>
-            <div class="block unread">
-              <div class="imgbx">
-                <img src="img3.jpg">
+            <div class="block unread" role="button" tabindex="0">
+              <div class="imgbx" data-initials="GH">
+                <img src="img3.jpg" alt="Georgia Hagi">
               </div>
               <div class="details">
                 <div class="listHead">
@@ -85,9 +88,9 @@
                 </div>
               </div>
             </div>
-            <div class="block">
-              <div class="imgbx">
-                <img src="img4.jpg">
+            <div class="block" role="button" tabindex="0">
+              <div class="imgbx" data-initials="EM">
+                <img src="img4.jpg" alt="Elon Musk">
               </div>
               <div class="details">
                 <div class="listHead">
@@ -99,9 +102,9 @@
                 </div>
               </div>
             </div>
-            <div class="block">
-              <div class="imgbx">
-                <img src="img5.jpg">
+            <div class="block" role="button" tabindex="0">
+              <div class="imgbx" data-initials="MZ">
+                <img src="img5.jpg" alt="Mark Zuckerberg">
               </div>
               <div class="details">
                 <div class="listHead">
@@ -113,9 +116,9 @@
                 </div>
               </div>
             </div>
-            <div class="block">
-              <div class="imgbx">
-                <img src="img6.jpg">
+            <div class="block" role="button" tabindex="0">
+              <div class="imgbx" data-initials="JB">
+                <img src="img6.jpg" alt="Jeff Bezos">
               </div>
               <div class="details">
                 <div class="listHead">
@@ -127,9 +130,9 @@
                 </div>
               </div>
             </div>
-            <div class="block">
-              <div class="imgbx">
-                <img src="img7.jpg">
+            <div class="block" role="button" tabindex="0">
+              <div class="imgbx" data-initials="M">
+                <img src="img7.jpg" alt="Maximus">
               </div>
               <div class="details">
                 <div class="listHead">
@@ -141,9 +144,9 @@
                 </div>
               </div>
             </div>
-            <div class="block">
-              <div class="imgbx">
-                <img src="img8.jpg">
+            <div class="block" role="button" tabindex="0">
+              <div class="imgbx" data-initials="II">
+                <img src="img8.jpg" alt="Ivan Ivanov">
               </div>
               <div class="details">
                 <div class="listHead">
@@ -155,9 +158,9 @@
                 </div>
               </div>
             </div>
-            <div class="block">
-              <div class="imgbx">
-                <img src="img9.jpg">
+            <div class="block" role="button" tabindex="0">
+              <div class="imgbx" data-initials="JM">
+                <img src="img9.jpg" alt="José Mourinho">
               </div>
               <div class="details">
                 <div class="listHead">
@@ -173,12 +176,11 @@
       </div>
       </div>
       <div class="box status">
-        <div class="box status">
           <div class="data">
             <div class="chatlist">
               <div class="block">
                 <div class="imgbx">
-                  <img src="user.jpg">
+                  <img src="user.jpg" alt="My profile picture">
                 </div>
                 <div class="plus">+</div>
                 <div class="details">
@@ -192,8 +194,8 @@
         </div>
               <label>Recent Updates</label>
               <div class="block unseen">
-              <div class="imgbx">
-                <img src="img4.jpg">
+              <div class="imgbx" data-initials="EM">
+                <img src="img4.jpg" alt="Elon Musk">
               </div>
               <div class="details">
                 <div class="listHead">
@@ -205,8 +207,8 @@
               </div>
             </div>
             <div class="block unseen">
-              <div class="imgbx">
-                <img src="img5.jpg">
+              <div class="imgbx" data-initials="MZ">
+                <img src="img5.jpg" alt="Mark Zuckerberg">
               </div>
               <div class="details">
                 <div class="listHead">
@@ -219,8 +221,8 @@
             </div>
               <label>Viewed Updates</label>
               <div class="block seen">
-              <div class="imgbx">
-                <img src="img6.jpg">
+              <div class="imgbx" data-initials="JB">
+                <img src="img6.jpg" alt="Jeff Bezos">
               </div>
               <div class="details">
                 <div class="listHead">
@@ -232,8 +234,8 @@
               </div>
             </div>
               <div class="block seen">
-              <div class="imgbx">
-                <img src="img7.jpg">
+              <div class="imgbx" data-initials="M">
+                <img src="img7.jpg" alt="Maximus">
               </div>
               <div class="details">
                 <div class="listHead">
@@ -246,7 +248,7 @@
             </div>
             </div>
           </div>
-        </div>
+        
       </div>
       <div class="box calls">
         <div class="data">
@@ -266,8 +268,8 @@
           </div>
             <label>Recent</label>
             <div class="block">
-              <div class="imgbx">
-                <img src="img7.jpg">
+              <div class="imgbx" data-initials="M">
+                <img src="img7.jpg" alt="Maximus">
               </div>
               <div class="details">
                 <div class="listHead">
@@ -280,8 +282,8 @@
               <ion-icon name="call" class="call"></ion-icon>
             </div>
             <div class="block">
-              <div class="imgbx">
-                <img src="img6.jpg">
+              <div class="imgbx" data-initials="JB">
+                <img src="img6.jpg" alt="Jeff Bezos">
               </div>
               <div class="details">
                 <div class="listHead">
@@ -301,11 +303,11 @@
     <div class="chatBox">
       <div class="chat_header">
         <div class="imgcontent">
-          <ion-icon name="arrow-back-sharp" class="back"></ion-icon>
-          <div class="imgBx">
-            <img src="img1.jpg">
+          <button type="button" class="back" aria-label="Back to chats"><ion-icon name="arrow-back-sharp"></ion-icon></button>
+          <div class="imgBx" data-initials="AS">
+            <img src="img1.jpg" alt="Alex Smith">
           </div>
-          <h3>Alex Smith<br><span>Online</span></h3>
+          <h3><span class="name">Alex Smith</span><br><span class="presence">Online</span></h3>
         </div>
         <div class="actionBtns">
           <ion-icon name="videocam"></ion-icon>
@@ -313,34 +315,152 @@
           <ion-icon name="ellipsis-vertical"></ion-icon>
         </div>
       </div>
-      <div class="messageBox">
-        <div class="message">How to make whatsapp clone using html and css ?<br><span class="time">10:56</span></div>
-        <div class="messageInput">
-          <div class="input">
-            <ion-icon name="happy-outline"></ion-icon>
-            <input type="text" placeholder="Message">
-            <ion-icon name="attach-outline" class="deg45"></ion-icon>
-            <ion-icon name="camera"></ion-icon>
-          </div>
-          <div class="mic"><ion-icon name="mic"></ion-icon></div>
+      <div class="messageBox" role="log" aria-label="Messages"></div>
+      <form class="messageInput" autocomplete="off">
+        <div class="input">
+          <ion-icon name="happy-outline"></ion-icon>
+          <input type="text" placeholder="Message" aria-label="Message">
+          <ion-icon name="attach-outline" class="deg45"></ion-icon>
+          <ion-icon name="camera"></ion-icon>
         </div>
-      </div>
+        <button type="submit" class="mic" aria-label="Voice message"><ion-icon name="mic"></ion-icon></button>
+      </form>
     </div>
   </div>
 
-
- 
   <script>
-    let back = document.querySelector('.back');
-    let chatBox = document.querySelector('.chatBox');
-    let open = document.querySelector('.open')
+    // Demo conversations, keyed by contact name. "out" marks messages sent by you.
+    // The last message of each chat matches its preview in the chat list.
+    const conversations = {
+      'Alex Smith': [
+        { text: 'How to make whatsapp clone using HTML & CSS', time: '10:56' }
+      ],
+      'Jim Street': [
+        { text: 'Hi Jim, are you there?', time: '05:24', out: true },
+        { text: 'Hello', time: '05:26' }
+      ],
+      'Georgia Hagi': [
+        { text: 'Is the order ready?', time: '16:02', out: true },
+        { text: 'Yes, it is', time: '16:10' },
+        { text: 'I checked the list', time: '16:10' },
+        { text: 'Everything is there', time: '16:11' },
+        { text: 'I will share the file', time: '16:12' },
+        { text: 'Send for processing', time: '16:12' }
+      ],
+      'Elon Musk': [
+        { text: 'Talk to you later', time: '14:30', out: true },
+        { text: 'Bye', time: '14:31' }
+      ],
+      'Mark Zuckerberg': [
+        { text: 'Is the page loading?', time: '11:15', out: true },
+        { text: 'please wait...', time: '11:16' }
+      ],
+      'Jeff Bezos': [
+        { text: 'Hi. I found you on justdial', time: '09:40' }
+      ],
+      'Maximus': [
+        { text: 'I caught a cold, staying home today', time: '08:20', out: true },
+        { text: 'oh okay, hope get better soon', time: '08:25' }
+      ],
+      'Ivan Ivanov': [
+        { text: 'I passed the exam!', time: '18:03', out: true },
+        { text: 'congrats', time: '18:07' }
+      ],
+      'José Mourinho': [
+        { text: 'Happy Birthday', time: '00:01' }
+      ]
+    };
 
-    back.onclick = function(){
-      chatBox.classList.add('hide');
+    const chatBox = document.querySelector('.chatBox');
+    const messageBox = chatBox.querySelector('.messageBox');
+    const form = chatBox.querySelector('.messageInput');
+    const input = form.querySelector('input');
+    const sendButton = form.querySelector('.mic');
+    const chatList = document.querySelector('.box.chats .chatlist');
+    let activeBlock = null;
+
+    const nameOf = block => block.querySelector('h4').textContent;
+
+    function addBubble({ text, time, out }) {
+      const bubble = document.createElement('div');
+      bubble.className = out ? 'message out' : 'message';
+      bubble.textContent = text;
+      const stamp = document.createElement('span');
+      stamp.className = 'time';
+      stamp.textContent = time;
+      bubble.append(stamp);
+      messageBox.append(bubble);
+      messageBox.scrollTop = messageBox.scrollHeight;
     }
-    open.onclick = function(){
+
+    // Show a send icon while there is text, a microphone otherwise.
+    function updateSendButton() {
+      const hasText = input.value.trim() !== '';
+      sendButton.querySelector('ion-icon').setAttribute('name', hasText ? 'send' : 'mic');
+      sendButton.setAttribute('aria-label', hasText ? 'Send' : 'Voice message');
+    }
+
+    function openChat(block) {
+      activeBlock = block;
+      const name = nameOf(block);
+      const avatar = chatBox.querySelector('.imgBx');
+      avatar.dataset.initials = block.querySelector('.imgbx').dataset.initials;
+      avatar.querySelector('img').src = block.querySelector('img').src;
+      avatar.querySelector('img').alt = name;
+      chatBox.querySelector('.name').textContent = name;
+
+      block.classList.remove('unread');
+      block.querySelector('.message_p b')?.remove();
+
+      input.value = '';
+      updateSendButton();
       chatBox.classList.remove('hide');
+      messageBox.replaceChildren();
+      conversations[name].forEach(addBubble);
     }
+
+    chatList.addEventListener('click', event => {
+      const block = event.target.closest('.block');
+      if (block) openChat(block);
+    });
+
+    chatList.addEventListener('keydown', event => {
+      const block = event.target.closest('.block');
+      if (block && (event.key === 'Enter' || event.key === ' ')) {
+        event.preventDefault();
+        openChat(block);
+        chatBox.querySelector('.back').focus();
+      }
+    });
+
+    chatBox.querySelector('.back').addEventListener('click', () => {
+      chatBox.classList.add('hide');
+      activeBlock.focus({ focusVisible: false });
+    });
+
+    input.addEventListener('input', updateSendButton);
+
+    form.addEventListener('submit', event => {
+      event.preventDefault();
+      const text = input.value.trim();
+      if (!text) return;
+
+      const now = new Date();
+      const time = [now.getHours(), now.getMinutes()].map(n => String(n).padStart(2, '0')).join(':');
+      const message = { text, time, out: true };
+      conversations[nameOf(activeBlock)].push(message);
+      addBubble(message);
+
+      // Reflect the new message in the chat list and move the chat to the top.
+      activeBlock.querySelector('.message_p p').textContent = text;
+      activeBlock.querySelector('.time').textContent = time;
+      chatList.prepend(activeBlock);
+
+      input.value = '';
+      updateSendButton();
+    });
+
+    openChat(chatList.querySelector('.block'));
   </script>
 
   <script type="module" src="https://unpkg.com/ionicons@5.5.2/dist/ionicons/ionicons.esm.js"></script>

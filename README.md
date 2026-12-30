@@ -1,12 +1,13 @@
 <h1 align="center">WhatsApp UI Clone</h1>
 
 <p align="center">
-  A WhatsApp-style chat interface clone built with plain HTML and CSS.
+  A WhatsApp-style chat interface clone built with plain HTML, CSS and a little JavaScript.
 </p>
 
 <p align="center">
   <img src="https://img.shields.io/badge/HTML5-E34F26?style=for-the-badge&logo=html5&logoColor=white" alt="HTML5">
   <img src="https://img.shields.io/badge/CSS3-1572B6?style=for-the-badge&logo=css3&logoColor=white" alt="CSS3">
+  <img src="https://img.shields.io/badge/JavaScript-F7DF1E?style=for-the-badge&logo=javascript&logoColor=black" alt="JavaScript">
 </p>
 
 <p align="center">
@@ -24,7 +25,10 @@
 - Floating quick-action buttons for new message, camera and call
 - Chat list with avatars, names, previews, timestamps and unread/seen indicators
 - Status list with ring-style avatars
-- Chat view with incoming and outgoing message bubbles
+- Every chat opens with its own conversation, with incoming and outgoing message bubbles
+- Type and send messages: the chat list preview updates and the chat moves to the top
+- Unread badges clear when a chat is opened
+- Full-screen layout on phones, phone-sized frame on larger screens
 - Message input bar with emoji, attachment and voice-note controls
 - Icons from [Ionicons](https://ionic.io/ionicons) (loaded from unpkg)
 - Typography from [Open Sans](https://fonts.google.com/specimen/Open+Sans) (loaded from Google Fonts)
@@ -33,7 +37,7 @@
 
 ```
 .
-├── index.html   # Markup: header, tabs, chat list, chat view, input bar
+├── index.html   # Markup and the inline chat script
 ├── style.css    # All layout and visual styling
 ├── pattern.png  # Chat background pattern
 ├── user.jpg     # Profile picture
@@ -53,9 +57,9 @@ Then open `index.html` in any modern browser. An internet connection is needed o
 
 ## Notes
 
-- This is a **static UI mockup**. It does not send or receive messages.
-- It is designed to look like the mobile app, so a narrow browser window or the responsive mode of your dev tools gives the most accurate view.
-- The only script is a small inline block at the bottom of `index.html` that toggles the chat view.
+- This is a **front-end demo**. Messages stay in the page, nothing is sent to a server, and a refresh resets the chats.
+- The camera, search, menu, call, emoji and attachment icons are visual only.
+- The only script is a small inline block at the bottom of `index.html` that opens chats and sends messages.
 - Pushes to `main` deploy the site to GitHub Pages via `.github/workflows/pages.yml`.
 
 ## Contributing
