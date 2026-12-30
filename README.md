@@ -31,6 +31,10 @@
 - Search chats by name, and filter by **All**, **Unread** or **Groups**
 - One-to-one and group conversations with date separators and read ticks
 - Type and send messages: the chat list preview updates and the chat moves to the top
+- Emoji picker, replies with a quote, emoji reactions and message deletion
+- Full-screen status viewer with progress bars
+- Messages are kept in your browser after a refresh, and **Reset chats** in the menu brings back the demo
+- The phone's back button returns from a chat to the list
 - Unread badges clear when a chat is opened
 - Icons from [Ionicons](https://ionic.io/ionicons) (loaded from unpkg)
 
@@ -40,7 +44,7 @@
 .
 ├── index.html   # Page structure
 ├── style.css    # Layout and light/dark themes
-├── script.js    # Demo chats, search, filters, theme and messaging
+├── script.js    # Demo chats, search, filters, theme, messaging and status viewer
 ├── docs/        # README screenshots
 ├── pattern.png  # Chat background pattern
 ├── user.jpg     # Profile picture
@@ -60,9 +64,27 @@ Then open `index.html` in any modern browser. An internet connection is needed o
 
 ## Notes
 
-- This is a **front-end demo**. Messages stay in the page, nothing is sent to a server, and a refresh resets the chats.
-- The camera, call, emoji, attachment and floating buttons are visual only, and so are the Updates, Communities and Calls entries.
+- This is a **front-end demo**. Messages are stored only in your browser (`localStorage`) and nothing is sent to a server.
+- The camera, call, attachment and floating buttons are visual only, and so are **My status** and the Communities and Calls entries.
 - Pushes to `main` deploy the site to GitHub Pages via `.github/workflows/pages.yml`.
+
+## Image Credits
+
+The avatars come from Wikimedia Commons and were cropped and resized. Each one stays under its own license.
+
+| File | Image | Author | License |
+| --- | --- | --- | --- |
+| `img1.jpg` | [Cat](https://commons.wikimedia.org/wiki/File:Cat_November_2010-1a.jpg) | Alvesgaspar | [CC BY-SA 3.0](https://creativecommons.org/licenses/by-sa/3.0) |
+| `img2.jpg` | [Matterhorn](https://commons.wikimedia.org/wiki/File:Matterhorn_from_Domh%C3%BCtte_-_2.jpg) | chil / Camptocamp.org, Zacharie Grossen | [CC BY-SA 3.0](https://creativecommons.org/licenses/by-sa/3.0) |
+| `img3.jpg` | [Star trails](https://commons.wikimedia.org/wiki/File:Night_Photography.jpg) | Robert Knapp | [CC BY-SA 3.0](https://creativecommons.org/licenses/by-sa/3.0) |
+| `img4.jpg` | [Elon Musk](https://commons.wikimedia.org/wiki/File:Elon_Musk_Colorado_2022_%28cropped2%29.jpg) | U.S. Air Force / Trevor Cokley | Public domain |
+| `img5.jpg` | [Mark Zuckerberg](https://commons.wikimedia.org/wiki/File:Mark_Zuckerberg_F8_2019_Keynote_%2832830578717%29_%28cropped%29.jpg) | Anthony Quintano | [CC BY 2.0](https://creativecommons.org/licenses/by/2.0) |
+| `img6.jpg` | [Jeff Bezos](https://commons.wikimedia.org/wiki/File:Jeff_Bezos_at_Amazon_Spheres_Grand_Opening_in_Seattle_-_2018_%2839074799225%29_%28cropped%29.jpg) | Seattle City Council | [CC BY 2.0](https://creativecommons.org/licenses/by/2.0) |
+| `img7.jpg` | [Colosseum](https://commons.wikimedia.org/wiki/File:Colosseo_2020.jpg) | FeaturedPics | [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0) |
+| `img8.jpg` | [Golden retriever](https://commons.wikimedia.org/wiki/File:Golden_Retriever_Dukedestiny01_drvd.jpg) | Janneke Vreugdenhil, Anka Friedrich | Public domain |
+| `img9.jpg` | [José Mourinho](https://commons.wikimedia.org/wiki/File:Jos%C3%A9_Mourinho_20250206_%281%29.jpg) | Zafer | [CC BY 4.0](https://creativecommons.org/licenses/by/4.0) |
+
+The well-known names and faces are there as a joke. Their chats, statuses and calls are made up, and none of these people is affiliated with or endorses this project.
 
 ## Contributing
 

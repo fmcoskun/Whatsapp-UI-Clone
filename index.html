@@ -37,13 +37,17 @@
         <h1>WhatsApp</h1>
         <ion-icon class="top-camera" name="camera-outline"></ion-icon>
         <div class="menu">
-          <button type="button" class="icon-btn menu-toggle" aria-label="Menu" aria-expanded="false" aria-controls="theme-menu"><ion-icon name="ellipsis-vertical"></ion-icon></button>
-          <fieldset class="menu-list" id="theme-menu" hidden>
-            <legend>Theme</legend>
-            <label><input type="radio" name="theme" value="system"> System default</label>
-            <label><input type="radio" name="theme" value="light"> Light</label>
-            <label><input type="radio" name="theme" value="dark"> Dark</label>
-          </fieldset>
+          <button type="button" class="icon-btn menu-toggle" aria-label="Menu" aria-expanded="false" aria-controls="main-menu"><ion-icon name="ellipsis-vertical"></ion-icon></button>
+          <div class="menu-list popup" id="main-menu" hidden>
+            <fieldset>
+              <legend>Theme</legend>
+              <label><input type="radio" name="theme" value="system"> System default</label>
+              <label><input type="radio" name="theme" value="light"> Light</label>
+              <label><input type="radio" name="theme" value="dark"> Dark</label>
+            </fieldset>
+            <button type="button" class="reset">Reset chats</button>
+            <a class="credits" href="https://github.com/fmcoskun/Whatsapp-UI-Clone#image-credits">Image credits</a>
+          </div>
         </div>
       </header>
 
@@ -71,40 +75,7 @@
             </span>
           </li>
         </ul>
-        <h2>Recent updates</h2>
-        <ul class="list">
-          <li class="row">
-            <span class="avatar unseen" data-initials="EM"><img src="img4.jpg" alt=""></span>
-            <span class="details">
-              <span class="name">Elon Musk</span>
-              <span class="sub">Just now</span>
-            </span>
-          </li>
-          <li class="row">
-            <span class="avatar unseen" data-initials="MZ"><img src="img5.jpg" alt=""></span>
-            <span class="details">
-              <span class="name">Mark Zuckerberg</span>
-              <span class="sub">45 minutes ago</span>
-            </span>
-          </li>
-        </ul>
-        <h2>Viewed updates</h2>
-        <ul class="list">
-          <li class="row">
-            <span class="avatar seen" data-initials="JB"><img src="img6.jpg" alt=""></span>
-            <span class="details">
-              <span class="name">Jeff Bezos</span>
-              <span class="sub">Yesterday, 21:16</span>
-            </span>
-          </li>
-          <li class="row">
-            <span class="avatar seen" data-initials="M"><img src="img7.jpg" alt=""></span>
-            <span class="details">
-              <span class="name">Maximus</span>
-              <span class="sub">Yesterday, 05:45</span>
-            </span>
-          </li>
-        </ul>
+        <div class="statuses"></div>
       </section>
 
       <section class="tab" id="communities" hidden>
@@ -149,18 +120,18 @@
         <h2>Recent</h2>
         <ul class="list">
           <li class="row">
-            <span class="avatar " data-initials="M"><img src="img7.jpg" alt=""></span>
+            <span class="avatar "><img src="img7.jpg" alt=""></span>
             <span class="details">
               <span class="name">Maximus</span>
-              <span class="sub"><ion-icon class="incoming" name="arrow-down-outline" role="img" aria-label="Incoming"></ion-icon>28/11/2022, 05:45</span>
+              <span class="sub"><ion-icon class="incoming" name="arrow-down-outline" role="img" aria-label="Incoming"></ion-icon>03/01/2027, 05:45</span>
             </span>
             <ion-icon class="row-action" name="call-outline"></ion-icon>
           </li>
           <li class="row">
-            <span class="avatar " data-initials="JB"><img src="img6.jpg" alt=""></span>
+            <span class="avatar "><img src="img6.jpg" alt=""></span>
             <span class="details">
               <span class="name">Jeff Bezos</span>
-              <span class="sub"><ion-icon class="outgoing" name="arrow-up-outline" role="img" aria-label="Outgoing"></ion-icon>25/11/2022, 21:16</span>
+              <span class="sub"><ion-icon class="outgoing" name="arrow-up-outline" role="img" aria-label="Outgoing"></ion-icon>02/01/2027, 21:16</span>
             </span>
             <ion-icon class="row-action" name="call-outline"></ion-icon>
           </li>
@@ -187,9 +158,14 @@
         <ion-icon name="ellipsis-vertical"></ion-icon>
       </header>
       <div class="messages" role="log" aria-label="Messages" tabindex="0"></div>
+      <div class="reply-bar" hidden>
+        <div class="quote"></div>
+        <button type="button" class="icon-btn reply-cancel" aria-label="Cancel reply"><ion-icon name="close"></ion-icon></button>
+      </div>
       <form class="composer" autocomplete="off">
+        <div class="emoji-panel popup" id="emoji-panel" role="group" aria-label="Emoji" hidden></div>
         <div class="field">
-          <ion-icon name="happy-outline"></ion-icon>
+          <button type="button" class="emoji-toggle" aria-label="Emoji" aria-expanded="false" aria-controls="emoji-panel"><ion-icon name="happy-outline"></ion-icon></button>
           <input type="text" placeholder="Message" aria-label="Message">
           <ion-icon name="attach-outline"></ion-icon>
           <ion-icon name="camera-outline"></ion-icon>
@@ -198,5 +174,26 @@
       </form>
     </section>
   </div>
+
+  <div class="message-menu popup" role="group" aria-label="Message actions" hidden>
+    <div class="reactions"></div>
+    <button type="button" data-action="reply"><ion-icon name="arrow-undo-outline"></ion-icon> Reply</button>
+    <button type="button" data-action="delete"><ion-icon name="trash-outline"></ion-icon> Delete</button>
+  </div>
+
+  <dialog class="viewer" aria-label="Status">
+    <div class="progress"></div>
+    <header>
+      <span class="viewer-avatar"></span>
+      <div class="details">
+        <h2 class="name"></h2>
+        <span class="sub"></span>
+      </div>
+      <button type="button" class="icon-btn viewer-close" aria-label="Close status"><ion-icon name="close"></ion-icon></button>
+    </header>
+    <p class="viewer-text" aria-live="polite"></p>
+    <button type="button" class="viewer-prev" aria-label="Previous"></button>
+    <button type="button" class="viewer-next" aria-label="Next"></button>
+  </dialog>
 </body>
 </html>

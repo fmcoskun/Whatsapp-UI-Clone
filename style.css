@@ -16,7 +16,9 @@
   --chat-bg: #f5f1eb;
   --bubble: #ffffff;
   --bubble-out: #d9fdd3;
+  --quote-out: #c6efc0;
   --read: #0277b5;
+  --danger: #b3261e;
   --shadow: 0 1px 1px rgba(0, 0, 0, 0.13);
 }
 :root[data-theme="dark"]
@@ -37,7 +39,9 @@
   --chat-bg: #161717;
   --bubble: #242626;
   --bubble-out: #144d37;
+  --quote-out: #0f3d2b;
   --read: #53bdeb;
+  --danger: #ff8a80;
   --shadow: 0 1px 1px rgba(0, 0, 0, 0.4);
 }
 *
@@ -208,19 +212,44 @@ ion-icon
 {
   position: relative;
 }
-.menu-list
+.popup
 {
-  position: absolute;
-  top: 44px;
-  right: 0;
-  z-index: 5;
-  width: 200px;
+  z-index: 20;
   padding: 8px;
   background: var(--bg);
   border: 1px solid var(--line);
   border-radius: 14px;
   box-shadow: 0 6px 24px rgba(0, 0, 0, 0.2);
   font-size: 0.95rem;
+}
+.menu-list
+{
+  position: absolute;
+  top: 44px;
+  right: 0;
+  width: 200px;
+}
+fieldset
+{
+  border: none;
+}
+.reset, .credits
+{
+  display: block;
+  width: 100%;
+  padding: 10px;
+  border-radius: 8px;
+  color: var(--danger);
+  text-align: left;
+}
+.credits
+{
+  color: inherit;
+  text-decoration: none;
+}
+.reset:hover, .credits:hover, .message-menu > button:hover
+{
+  background: var(--hover);
 }
 .menu-list legend
 {
@@ -432,18 +461,6 @@ button.row:hover
   object-fit: cover;
   border-radius: 50%;
 }
-.avatar[data-initials]::after
-{
-  content: attr(data-initials);
-  position: absolute;
-  inset: 0;
-  display: grid;
-  place-items: center;
-  color: #fff;
-  font-size: 1rem;
-  font-weight: 600;
-  text-shadow: 0 0 3px rgba(0, 0, 0, 0.6);
-}
 .avatar.square
 {
   border-radius: 14px;
@@ -632,6 +649,7 @@ button.row:hover
 }
 .composer
 {
+  position: relative;
   display: flex;
   align-items: center;
   gap: 8px;
@@ -681,6 +699,282 @@ button.row:hover
   outline-offset: 2px;
 }
 
+/* ---------- Message actions, replies and emoji ---------- */
+
+.more
+{
+  position: relative;
+  float: right;
+  display: flex;
+  margin: 8px -2px 0 6px;
+  color: var(--muted);
+  font-size: 0.85rem;
+}
+.message.out .more
+{
+  color: var(--text);
+}
+.more::after
+{
+  content: '';   /* larger touch area */
+  position: absolute;
+  inset: -12px;
+}
+.message .quote, .reply-bar .quote
+{
+  display: block;
+  padding: 5px 10px;
+  border-left: 4px solid var(--brand);
+  border-radius: 6px;
+  background: var(--field);
+  font-size: 0.85rem;
+}
+.message .quote
+{
+  margin: 2px -4px 4px;
+}
+.message.out .quote
+{
+  background: var(--quote-out);
+}
+.quote b, .quote span
+{
+  display: block;
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+.quote b
+{
+  color: var(--on-tint);
+}
+.quote span
+{
+  color: var(--muted);
+}
+.message.out .quote span
+{
+  color: var(--text);
+}
+.message.reacted
+{
+  margin-bottom: 18px;
+}
+.reaction
+{
+  position: absolute;
+  left: 8px;
+  bottom: -18px;
+  padding: 1px 6px;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  background: var(--bubble);
+  font-size: 0.85rem;
+}
+.message-menu
+{
+  position: fixed;
+}
+.message-menu > button
+{
+  width: 100%;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 10px;
+  border-radius: 8px;
+}
+.reactions
+{
+  display: flex;
+  margin-bottom: 4px;
+}
+.reactions button, .emoji-panel button
+{
+  height: 40px;
+  border-radius: 8px;
+  font-size: 1.4rem;
+  line-height: 1;
+}
+.reactions button
+{
+  width: 40px;
+}
+.reactions button:hover, .emoji-panel button:hover
+{
+  background: var(--hover);
+}
+.reactions button[aria-pressed="true"]
+{
+  background: var(--tint);
+}
+.emoji-panel
+{
+  position: absolute;
+  left: 8px;
+  right: 8px;
+  bottom: 100%;
+  max-width: 400px;
+  max-height: min(260px, 40vh);
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(40px, 1fr));
+  overflow-y: auto;
+}
+.emoji-toggle
+{
+  display: flex;
+  margin: 0 -6px;
+  padding: 6px;
+  border-radius: 50%;
+}
+.emoji-toggle[aria-expanded="true"]
+{
+  color: var(--brand);
+}
+.reply-bar
+{
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 8px 8px 8px 16px;
+  background: var(--bg);
+  border-top: 1px solid var(--line);
+}
+.reply-bar .quote
+{
+  flex: 1;
+  min-width: 0;
+}
+@media (hover: hover)
+{
+  /* With a mouse the arrow appears over the bubble's corner. */
+  .more
+  {
+    position: absolute;
+    top: 4px;
+    right: 4px;
+    z-index: 1;   /* above the time and ticks in short messages */
+    margin: 0;
+    padding: 4px;
+    border-radius: 50%;
+    background: var(--bubble);
+    opacity: 0;
+  }
+  .message.out .more
+  {
+    background: var(--bubble-out);
+  }
+  .more::after
+  {
+    inset: -2px;
+  }
+  .message:hover .more, .more:focus-visible, .more[aria-expanded="true"]
+  {
+    opacity: 1;
+  }
+}
+
+/* ---------- Status viewer ---------- */
+
+.viewer
+{
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  max-width: none;
+  height: 100%;
+  max-height: none;
+  border: none;
+  color: #fff;
+}
+.viewer[open]
+{
+  display: flex;
+  flex-direction: column;
+}
+.progress
+{
+  display: flex;
+  gap: 4px;
+  padding: 10px 10px 0;
+}
+.progress span
+{
+  flex: 1;
+  height: 3px;
+  overflow: hidden;
+  border-radius: 2px;
+  background: rgba(255, 255, 255, 0.35);
+}
+.progress i
+{
+  display: block;
+  width: 0;
+  height: 100%;
+  background: #fff;
+}
+.progress .done i
+{
+  width: 100%;
+}
+.progress .running i
+{
+  animation: fill 5s linear forwards;
+}
+.viewer:has(.viewer-prev:active, .viewer-next:active) .progress i
+{
+  animation-play-state: paused;
+}
+@keyframes fill
+{
+  to { width: 100%; }
+}
+.viewer header
+{
+  position: relative;
+  z-index: 1;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 10px 12px;
+}
+.viewer .sub
+{
+  color: #fff;
+}
+.viewer .icon-btn:hover
+{
+  background: rgba(255, 255, 255, 0.2);
+}
+.viewer :focus-visible
+{
+  outline-color: #fff;
+}
+.viewer-text
+{
+  max-width: 700px;
+  margin: auto;
+  padding: 24px 24px 90px;
+  font-size: clamp(1.6rem, 5vw, 2.6rem);
+  font-weight: 600;
+  text-align: center;
+}
+.viewer-prev, .viewer-next
+{
+  position: absolute;
+  top: 76px;
+  bottom: 0;
+  width: 50%;
+}
+.viewer-prev
+{
+  left: 0;
+}
+.viewer-next
+{
+  right: 0;
+}
+
 /* ---------- Wide screens: rail, list and conversation side by side ---------- */
 
 @media (min-width: 769px)
@@ -714,11 +1008,11 @@ button.row:hover
   {
     padding-bottom: 12px;
   }
-  .chat-list
+  .chat-list, .statuses .list
   {
     padding: 0 8px;
   }
-  .chat-list .row
+  .chat-list .row, .statuses .row
   {
     padding: 10px 8px;
     border-radius: 12px;
