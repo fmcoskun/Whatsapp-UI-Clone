@@ -92,6 +92,6 @@ Issues and pull requests are welcome.
 
 ## License
 
-No license file is included yet. All rights are reserved by the author until one is added.
+The code is available under the [MIT License](LICENSE). The images are not covered by it: the avatars keep the licenses listed under [Image Credits](#image-credits), and `user.jpg` and `pattern.png` are not licensed for reuse.
 
 WhatsApp is a trademark of Meta Platforms, Inc. This project is an independent design exercise and is not affiliated with or endorsed by WhatsApp or Meta.
